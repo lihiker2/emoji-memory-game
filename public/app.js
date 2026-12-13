@@ -5,7 +5,7 @@ import {
   stageScore, elapsedSeconds, normalizeNickname, isValidNickname, shouldSave,
 } from './game.js';
 
-const NETWORK_TIMEOUT_MS = 8000;
+const NETWORK_TIMEOUT_MS = 15000; // ברשת סלולרית החיבור הראשון ל-Firebase יכול להיות איטי
 const NOT_SAVED_MSG = 'התוצאה לא נשמרה (אין חיבור לשרת).';
 const BOARD_COLS = { 6: 3, 8: 4, 12: 4, 16: 4, 20: 5, 24: 6 };
 
