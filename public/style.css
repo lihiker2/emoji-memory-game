@@ -1,0 +1,175 @@
+:root {
+  --bg: #f4f1ff;
+  --panel: #ffffff;
+  --text: #1f1a3a;
+  --muted: #5e5880;
+  --accent: #6b4eff;
+  --accent-dark: #4f35d9;
+  --card-back: #6b4eff;
+  --card-face: #ffffff;
+  --matched: #d8f5e3;
+  --error: #b3261e;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+body { overflow-x: hidden; }
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+}
+
+.screen {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: 0 4px 16px rgba(31, 26, 58, 0.08);
+}
+
+[hidden] { display: none !important; }
+
+h1, h2 { margin: 0 0 12px; text-align: center; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.4rem; }
+
+.rules { padding-inline-start: 20px; margin: 0 0 16px; }
+
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 10px 12px;
+  border: 2px solid #cfc8f5;
+  border-radius: 8px;
+}
+input[type="text"]:focus { border-color: var(--accent); outline: none; }
+
+.hint { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+.error { color: var(--error); font-weight: 600; margin: 6px 0 0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  color: var(--accent-dark);
+  cursor: pointer;
+  min-height: 44px;
+}
+button.primary { background: var(--accent); color: #fff; }
+button:hover { background: #efebff; }
+button.primary:hover { background: var(--accent-dark); }
+button:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+
+/* מסך משחק */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+.hud .label { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+.board {
+  --cols: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: calc(var(--cols) * 96px);
+  margin: 0 auto;
+}
+
+.card {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--card-back);
+  color: transparent;
+  font-size: clamp(1.4rem, 7vw, 2.6rem);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(31, 26, 58, 0.2);
+  transition: transform 0.15s, background-color 0.15s;
+}
+.card:hover { background: var(--accent-dark); }
+.card.open { background: var(--card-face); color: var(--text); border: 2px solid var(--accent); }
+.card.matched { background: var(--matched); border: 2px solid #3a9d5d; cursor: default; }
+.card:active:not(.open):not(.matched) { transform: scale(0.95); }
+
+/* מסך סיום שלב */
+.breakdown { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.breakdown th, .breakdown td { padding: 6px 4px; border-bottom: 1px solid #eee; }
+.breakdown th { text-align: start; font-weight: 400; }
+.breakdown td { text-align: left; font-variant-numeric: tabular-nums; direction: ltr; }
+.breakdown .total th, .breakdown .total td { font-weight: 700; }
+
+.big { font-size: 1.3rem; text-align: center; }
+#screen-over p { text-align: center; }
+.save-status { color: var(--muted); text-align: center; min-height: 1.5em; }
+.save-status.warn { color: var(--error); font-weight: 600; }
+
+/* לוח מובילים */
+.leaderboard { padding: 0; margin: 0; list-style: none; counter-reset: rank; }
+.leaderboard li {
+  counter-increment: rank;
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+}
+.leaderboard li::before { content: counter(rank) "."; width: 2em; color: var(--muted); }
+.leaderboard .name { flex: 1; overflow-wrap: anywhere; }
+.leaderboard .score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.leaderboard li.me { background: #fff4cc; border-radius: 8px; font-weight: 700; }
+#lb-status { text-align: center; color: var(--muted); }
+#lb-status.warn { color: var(--error); font-weight: 600; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  #app { padding: 8px 6px 24px; }
+  .screen { padding: 14px 10px; }
+  .board { gap: 6px; }
+  button { padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
