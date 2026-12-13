@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>משחק זיכרון אימוג'ים</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="app">
+    <!-- 1. פתיחה -->
+    <section id="screen-start" class="screen" aria-labelledby="start-title">
+      <h1 id="start-title">🧠 משחק זיכרון אימוג'ים</h1>
+      <ul class="rules">
+        <li>הופכים שני קלפים בכל מהלך. זוג זהה נשאר פתוח.</li>
+        <li>6 שלבים, וכל שלב גדול מהקודם.</li>
+        <li>פחות טעויות ופחות זמן = יותר נקודות.</li>
+        <li>אפשר לסיים בכל רגע. רק שלבים שהושלמו נספרים.</li>
+      </ul>
+      <form id="start-form" novalidate>
+        <label for="nickname">כינוי (2–12 תווים)</label>
+        <input id="nickname" name="nickname" type="text" autocomplete="off" maxlength="12"
+               aria-describedby="nickname-hint nickname-error" required>
+        <p id="nickname-hint" class="hint">נא לא להזין שם מלא. הכינוי יופיע בלוח המובילים.</p>
+        <p id="nickname-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary">התחל</button>
+          <button type="button" data-action="leaderboard">לוח מובילים</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. משחק -->
+    <section id="screen-game" class="screen" aria-label="משחק" hidden>
+      <div class="hud">
+        <div><span class="label">שלב</span> <span id="hud-stage">1</span>/6</div>
+        <div><span class="label">ניקוד</span> <span id="hud-score">0</span></div>
+        <div><span class="label">טעויות</span> <span id="hud-mistakes">0</span></div>
+        <div><span class="label">זמן</span> <span id="hud-time">0</span></div>
+      </div>
+      <div id="board" class="board" role="group" aria-label="לוח הקלפים"></div>
+      <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" data-action="quit">סיום</button>
+      </div>
+    </section>
+
+    <!-- 3. סיום שלב -->
+    <section id="screen-stage" class="screen" aria-labelledby="stage-title" hidden>
+      <h2 id="stage-title">שלב הושלם!</h2>
+      <table class="breakdown">
+        <tbody>
+          <tr><th scope="row">זוגות × 100</th><td id="bd-base"></td></tr>
+          <tr><th scope="row">טעויות × 10</th><td id="bd-mistakes"></td></tr>
+          <tr><th scope="row">שניות × 2</th><td id="bd-time"></td></tr>
+          <tr><th scope="row">מינימום (זוגות × 20)</th><td id="bd-floor"></td></tr>
+          <tr class="total"><th scope="row">ניקוד לשלב</th><td id="bd-stage"></td></tr>
+          <tr class="total"><th scope="row">ניקוד מצטבר</th><td id="bd-total"></td></tr>
+        </tbody>
+      </table>
+      <p class="save-status" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="primary" data-action="next" id="next-btn">לשלב הבא</button>
+      </div>
+    </section>
+
+    <!-- 4. סיום משחק -->
+    <section id="screen-over" class="screen" aria-labelledby="over-title" hidden>
+      <h2 id="over-title">המשחק הסתיים</h2>
+      <p class="big">ניקוד סופי: <strong id="final-score">0</strong></p>
+      <p>שיא אישי: <strong id="personal-best">0</strong></p>
+      <p class="save-status" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="primary" data-action="again">שחק שוב</button>
+        <button type="button" data-action="leaderboard">לוח מובילים</button>
+      </div>
+    </section>
+
+    <!-- 5. לוח מובילים -->
+    <section id="screen-leaderboard" class="screen" aria-labelledby="lb-title" hidden>
+      <h2 id="lb-title">🏆 לוח מובילים</h2>
+      <p id="lb-status" aria-live="polite"></p>
+      <ol id="lb-list" class="leaderboard"></ol>
+      <div class="actions">
+        <button type="button" data-action="back">חזרה</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
